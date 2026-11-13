@@ -1,0 +1,2 @@
+# Codex truncates AGENTS.md at 32 KiB by default; this one is longer.
+project_doc_max_bytes = 262144

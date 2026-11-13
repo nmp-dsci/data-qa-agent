@@ -1,7 +1,6 @@
 # AGENTS.md — data-qa-agent
 
-Comprehensive guide for AI assistants and developers working in this repo. `CLAUDE.md` points here;
-this file is the source of truth for architecture, conventions, and workflow.
+Comprehensive guide for coding agents and developers working in this repo. This file is the source of truth for architecture, conventions, and workflow.
 **To run the app** (quick start, ports, project structure, troubleshooting) see [`README.md`](./README.md).
 
 ---
@@ -1244,5 +1243,35 @@ runnable. Pause after each so the changes can be learned before extending.
 ## Working in this repo
 
 - This subdirectory is its own git repo. Commit/push only when asked; branch off `main` first.
-- The parent `/git` workspace has its own `CLAUDE.md` — this file takes precedence for anything in
+- The parent `/git` workspace has its own `AGENTS.md` — this file takes precedence for anything in
   `data-qa-agent/`.
+
+## Quick reference
+
+- **Run locally:** `make up` (see `README.md`) · **E2E test:** `make smoke`
+- **Package manager:** `uv` — `uv sync`, `uv add`, `uv run`
+- **Linting/formatting:** Ruff — `uv run ruff format . && uv run ruff check . --fix`
+- **Type checking:** `uv run mypy` (strict)
+- **Tests:** `uv run pytest -q`
+- **Secrets:** store in `.env`, never commit (see `.env.example`)
+- **Deploy (AWS):** merge to `main` runs `.github/workflows/deploy-aws.yml` — see `infra/terraform/README.md`
+- **Architecture:** `AGENTS.md` + `.lavish/s00_data-qa-agent-architecture.html`
+
+## Delegating to subagents
+
+When a piece of work is separable, hand it to a sub-agent and match the model and effort to the task
+rather than inheriting the main session's setting:
+
+- **Mechanical / low-risk** (lint fixes, formatting, renames, test-file scaffolding, summarising a
+  known file or command output): a fast, cheap model at low effort.
+- **Standard implementation** (a scoped feature, a bug fix with a clear repro, routine refactors):
+  a mid-tier model at default effort. This is most day-to-day work in this repo.
+- **Architecture, security review, cross-cutting changes** (RLS/auth, the sandbox/egress boundary,
+  the agent's system prompt or skill contracts, anything touching `units.py`/`units.ts` sync, schema
+  migrations, designs with real tradeoffs): the strongest model at high effort, plus an independent
+  reviewer pass before merging.
+- **Research / fan-out** (open-ended "where does X happen", multi-file surveys, triaging an
+  unfamiliar failure): a separate agent, so the search noise stays out of the main context; report
+  back a synthesis, not the transcript.
+
+Choose the tier explicitly per task instead of silently inheriting the default.

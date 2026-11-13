@@ -8,7 +8,7 @@ The product is branded **Data Pilot** in the UI; the repository and services kee
 
 - 📐 **Design & architecture:** [`AGENTS.md`](./AGENTS.md) (source of truth) and the visual review at
   `.lavish/s00_data-qa-agent-architecture.html`.
-- 🤖 **For AI assistants:** [`CLAUDE.md`](./CLAUDE.md) → points here and to `AGENTS.md`.
+- 🤖 **For AI assistants:** [`AGENTS.md`](./AGENTS.md) — the guide for every coding agent.
 
 ## Quick start (fully local, no cloud)
 

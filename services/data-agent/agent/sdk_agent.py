@@ -395,7 +395,7 @@ def _last_step(deps: _SdkDeps, kind: str) -> dict[str, Any]:
     it back keeps the span and the stored trace reporting the same numbers by
     construction. Empty when the call bailed before appending one (a refusal).
     """
-    for step in reversed(deps.steps):
+    for step in deps.steps[::-1]:  # a slice keeps its item type; mypy sees reversed() as Any
         if step.get("kind") == kind:
             return step
     return {}
